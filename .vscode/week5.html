@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Parent class
+        class person {
+            constructor (name, age)
+            {
+                this.name = name;
+                this.age = age;
+            }
+            introduce () {
+                console.log(`Hi my name is ${this.name} and i am ${this.age} years old.`);
+            }
+        }
+        class Student extends person {
+            constructor(name, age, grade){
+                // Use super () to call the parent constructor 
+                super(name, age); // sets this.name and this.agr
+                this.grade = grade; 
+          
+            }
+            // Child method 
+            study() {
+                console.log(`${this.name} is studying for grade ${this.grade}.`);
+            }
+            // Override the parent method (Polymorphism)
+            introduce() {
+                super.introduce();
+                console.log(`I am a student in grade ${this.grade}.` );
+
+            }
+
+
+        }
+
+        const student = new Student("Richard", 19, 11);
+        student.introduce();
+        student.study();
+
+    </script>
+</body>
+</html>
